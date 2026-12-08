@@ -1,0 +1,7 @@
+config/pipeline.toml
+build/
+*.local.*
+.env
+__pycache__/
+*.pyc
+data/

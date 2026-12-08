@@ -1,0 +1,59 @@
+# Copy to config/pipeline.toml (git-ignored), fill in, then run:
+#   python tools/render.py
+# Rendered prompts and email templates are written to build/.
+
+[company]
+name = "Acme"
+# Used by the research and signal agents to judge relevance.
+one_liner = "an early-stage start-up building workflow software for independent clinics"
+# Paragraph 2 of Email 1, word for word. Facts only: no traction you can't prove.
+about_us = "I'm building Acme, workflow software for independent clinics. We're piloting with six clinics in London and using their feedback to shape the product."
+category = "health-tech"            # used in Email 3: "If an early-stage <category> company fits what you back"
+round = "pre-seed"
+round_detail = ""                   # optional sentence, e.g. "We have SEIS/EIS advance assurance."
+followup_reason = "Since I wrote, we've signed our second paying pilot."   # Email 2: one new reason to reply
+subject_hook = "workflow software for independent clinics"
+sender_name = "Alex"
+
+[icp]
+region = "the United Kingdom"
+core_sector = "health-tech or B2B software"
+relevant_sectors = "health-tech, healthcare services, vertical SaaS"
+relevant_topics = "healthcare, SaaS, founders, early-stage investing"
+tax_scheme = ""                     # optional, e.g. "SEIS/EIS". Empty removes it from the research prompt.
+
+[search]
+schedule = "weekly"                 # Monday 08:00 in search.timezone
+timezone = "Europe/London"
+# Run size. The skills and tools/run_size.py apply these before every Clay run.
+first_run_limit = 10                # the very first run is always capped here
+free_plan_max = 20                  # cap per run on a free or trial plan
+max_per_search = 50                 # Clay's per-search result cap on many plans
+credits_per_record = 11             # estimate for one fully researched record; replace with your measured cost
+credit_reserve_pct = 15             # never plan a run that leaves less than this % of your balance
+limit = 10                          # the run size actually used; set from tools/run_size.py
+# Clay query language. Replace the keyword lists.
+query = '''select from people where (experiences.any(is_current = true and job_title is_similar_to ("Managing Partner","General Partner","Partner","Principal","Investment Director") and company.industry in ("Venture Capital and Private Equity Principals","Investment Management") and company.description contains ("healthcare","health-tech","SaaS"))) or (headline contains ("angel") and (headline contains ("healthcare","SaaS") or about contains ("healthcare","SaaS")))'''
+
+[history]
+# Where the pipeline remembers everyone it has already researched, so it never pays twice.
+#   "audiences" = Clay Audiences (default): keeps the full research record for everyone.
+#   "seen_tab"  = a "Seen" tab in your Google Sheet: keeps LinkedIn, name, fit and outcome only.
+store = "audiences"
+
+[send]
+local_time = "09:00"                # in the recipients' timezone
+scheduler_timezone = "Europe/London"
+batch_size = 15                     # new Email 1 sends per weekday
+email_2_after_days = 4              # after Email 1
+email_3_after_days = 5              # after Email 2
+
+[reply_check]
+inbox_window = 100
+
+[crm]
+# Only clear positive replies are written here. Negative replies are never written.
+provider = "sheet"                  # hubspot | attio | pipedrive | sheet | none
+deal_stage = "Interested"           # stage name for new investor deals
+sync_later = false                  # true = also write "come back later" replies to the CRM, once
+later_stage = "Next round"          # stage name for those, if sync_later = true

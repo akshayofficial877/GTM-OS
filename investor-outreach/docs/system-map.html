@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Investor Outreach System Map</title>
+<meta name="claude:search" content="A one-page system map of an investor outreach pipeline: a Clay workflow finds and researches investors, writes them into a Google Sheet, a person approves each row, and a Make scenario sends emails through Zoho Mail and tracks replies. Shows the flow as a diagram, the steps in each tool, the status lifecycle of one investor and what is switched on. Like an architecture diagram or runbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical reference the founder keeps open
+   IDEA an engineering datasheet / wiring schematic of the pipeline
+   PICTURE one wide schematic: Clay -> Sheet (hub) -> you -> Make -> Zoho -> investors, replies looping back
+   COLOUR white, black, cobalt #1240e0 strip and the main route, pale #eef2ff zones, coral for the approval gate
+   TYPE Space Grotesk 600 + Inter
+   LAYOUT cobalt title strip; full-width schematic; three tool panels; status lifecycle; what is live */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d14,#e8ebf5);--mute:light-dark(#4a5164,#9aa3bb);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#c9d1ea,#2a3352);--cob:light-dark(#1240e0,#6d8cff);--coral:light-dark(#d9442f,#ff8a73);--card:light-dark(#ffffff,#10152a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+.strip{background:#1240e0;color:#fff;padding:22px max(5vw,16px)}
+.strip h1{font-size:clamp(28px,4vw,42px);text-wrap:balance}
+.strip p{margin:6px 0 0;max-width:68ch;color:#dfe6ff}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+figure{margin:0}
+.map{display:block;width:100%;min-width:980px;height:auto}
+.map text{font-family:Inter,system-ui,sans-serif;fill:var(--ink);font-size:13px}
+.map .h{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;font-size:16px}
+.map .s{fill:var(--mute);font-size:12.5px}
+.map .lab{font-size:12px;fill:var(--cob);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+.map .labc{font-size:12px;fill:var(--coral);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+.map .zone{fill:var(--zone);stroke:var(--line)}
+.map .box{fill:var(--card);stroke:var(--ink);stroke-width:1.4}
+.map .hub{fill:var(--card);stroke:var(--cob);stroke-width:2.4}
+.map .gate{fill:var(--card);stroke:var(--coral);stroke-width:2}
+.map .r{stroke:var(--cob);stroke-width:2.2;fill:none}
+.map .rc{stroke:var(--coral);stroke-width:2.2;fill:none}
+.map .rd{stroke:var(--mute);stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.map .chip{fill:var(--zone);stroke:var(--line)}
+figcaption{color:var(--mute);font-size:14px;margin-top:10px;max-width:80ch}
+.hint{display:none;color:var(--mute);font-size:13px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.panel{border:1px solid var(--line);background:var(--card);padding:18px 18px 14px}
+.panel h3{font-size:20px}
+.when{display:inline-block;margin:6px 0 10px;font-size:13px;font-weight:600;color:var(--cob)}
+.panel ol{margin:0;padding-left:20px}.panel li{margin:4px 0}
+.panel .foot{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
+a{color:var(--cob)}
+h2{font-size:26px;margin-bottom:6px}
+.lede{color:var(--mute);margin:0 0 16px;max-width:75ch}
+.life{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border:1px solid var(--line)}
+.st{padding:12px;border-right:1px solid var(--line);background:var(--card)}
+.st:last-child{border-right:0}
+.st b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:16px}
+.st span{font-size:13.5px;color:var(--mute)}
+.st.gate{background:color-mix(in srgb,var(--coral) 10%,var(--card))}
+.st.gate b{color:var(--coral)}
+.side{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;color:var(--mute)}
+.side b{color:var(--ink);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.off{color:var(--coral);font-weight:600;white-space:nowrap}
+.on{color:var(--cob);font-weight:600;white-space:nowrap}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.life{grid-template-columns:repeat(3,minmax(0,1fr))}.st:nth-child(3){border-right:0}.st:nth-child(-n+3){border-bottom:1px solid var(--line)}}
+@media(max-width:600px){.hint{display:block}.life{grid-template-columns:minmax(0,1fr)}.st{border-right:0;border-bottom:1px solid var(--line)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:12px}}
+</style>
+</head>
+<body>
+<header class="strip">
+  <div class="wrap">
+    <h1>Investor outreach pipeline: how Clay, the Sheet and Make connect</h1>
+    <p>A reusable pipeline for any start-up raising an early round. Clay and Make never call each other. They share one Google Sheet: Clay writes new investors into it, the founder approves them, and Make reads it every weekday to send and track emails.</p>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="hint">Scroll sideways to see the whole map.</p>
+    <figure>
+      <div class="scroll">
+      <svg class="map" viewBox="0 0 1200 600" role="img" aria-label="Clay writes new investors into the Google Sheet as Needs review; the founder sets them to Ready; Make reads the Sheet each weekday, sends through Zoho Mail, checks the inbox for replies and writes statuses back to the Sheet.">
+        <defs>
+          <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1240e0"/></marker>
+          <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d9442f"/></marker>
+          <marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a93aa"/></marker>
+        </defs>
+
+        <!-- zones -->
+        <rect class="zone" x="10" y="10" width="330" height="580" rx="4"/>
+        <text class="s" x="26" y="34">CLAY</text>
+        <rect class="zone" x="860" y="10" width="330" height="580" rx="4"/>
+        <text class="s" x="876" y="34">MAKE + ZOHO</text>
+
+        <!-- Clay workflow -->
+        <rect class="box" x="30" y="50" width="290" height="356" rx="3"/>
+        <text class="h" x="46" y="78">Clay workflow</text>
+        <text class="s" x="46" y="98">Mondays 08:00</text>
+        <g>
+          <text x="46" y="130">1  Find people (search, 50 max)</text>
+          <text x="46" y="156">2  Skip if already in Audiences</text>
+          <text x="46" y="182">3  Research investor, score fit</text>
+          <text x="46" y="208">4  Poor fit? Save and stop</text>
+          <text x="46" y="234">5  Find a recent personal signal</text>
+          <text x="46" y="260">6  Write opener</text>
+          <text x="46" y="286">7  Review and polish opener</text>
+          <text x="46" y="312">8  Find + verify email</text>
+          <text x="46" y="338">9  Save to Audiences</text>
+          <text x="46" y="364">10 Good fit with an email?</text>
+          <text x="46" y="390">11 Not in Sheet yet? Add row</text>
+        </g>
+        <rect class="box" x="30" y="460" width="290" height="80" rx="3"/>
+        <text class="h" x="46" y="490">Clay Audiences</text>
+        <text class="s" x="46" y="512">Record of everyone researched</text>
+        <path class="rd" d="M175 410V456" marker-end="url(#ad)"/>
+        <text class="s" x="184" y="434">steps 4 + 9 save</text>
+
+        <!-- Sheet hub -->
+        <rect class="hub" x="440" y="50" width="320" height="300" rx="3"/>
+        <text class="h" x="458" y="80">Google Sheet</text>
+        <text class="s" x="458" y="100">Outreach Sheet, Investors tab</text>
+        <text class="s" x="458" y="130">Status column drives everything:</text>
+        <g>
+          <rect class="chip" x="458" y="144" width="132" height="28" rx="14"/><text x="474" y="163">Needs review</text>
+          <rect class="chip" x="600" y="144" width="70" height="28" rx="14"/><text x="616" y="163">Ready</text>
+          <rect class="chip" x="458" y="182" width="116" height="28" rx="14"/><text x="474" y="201">Email 1 sent</text>
+          <rect class="chip" x="584" y="182" width="116" height="28" rx="14"/><text x="600" y="201">Email 2 sent</text>
+          <rect class="chip" x="458" y="220" width="116" height="28" rx="14"/><text x="474" y="239">Email 3 sent</text>
+          <rect class="chip" x="584" y="220" width="84" height="28" rx="14"/><text x="600" y="239">Replied</text>
+          <rect class="chip" x="458" y="258" width="112" height="28" rx="14"/><text x="474" y="277">Do not send</text>
+          <rect class="chip" x="580" y="258" width="88" height="28" rx="14"/><text x="596" y="277">No email</text>
+        </g>
+        <text class="s" x="458" y="320">Email text comes from the Templates tab</text>
+        <text class="s" x="458" y="338">plus each row's opener.</text>
+
+        <!-- You -->
+        <rect class="gate" x="480" y="440" width="240" height="90" rx="3"/>
+        <text class="h" x="498" y="470">You</text>
+        <text class="s" x="498" y="492">Read the row, edit the opener,</text>
+        <text class="s" x="498" y="510">set Status to Ready</text>
+        <path class="rc" d="M560 436V354" marker-end="url(#ac)"/>
+        <text class="labc" x="570" y="402">approves: Ready</text>
+        <path class="rd" d="M660 354V436" marker-end="url(#ad)"/>
+        <text class="s" x="670" y="402">new rows to check</text>
+
+        <!-- Clay -> Sheet -->
+        <path class="r" d="M320 360H380V300H436" marker-end="url(#a)"/>
+        <text class="lab" x="330" y="290">adds row</text>
+        <text class="lab" x="330" y="306">as Needs review</text>
+
+        <!-- Make -->
+        <rect class="box" x="880" y="50" width="290" height="250" rx="3"/>
+        <text class="h" x="896" y="78">Make daily sender</text>
+        <text class="s" x="896" y="98">Weekdays 09:00</text>
+        <text x="896" y="132">1  Check replies and bounces</text>
+        <text x="896" y="160">2  Send Email 2 where due (+4 days)</text>
+        <text x="896" y="188">3  Send Email 3 where due (+5 days)</text>
+        <text x="896" y="216">4  Send Email 1 to next Ready rows</text>
+        <text class="s" x="896" y="244">Up to 15 first emails a day</text>
+        <text class="s" x="896" y="264">Skips steps with nothing due</text>
+
+        <!-- Sheet <-> Make -->
+        <path class="r" d="M764 120H876" marker-end="url(#a)"/>
+        <text class="lab" x="772" y="110">reads Ready rows,</text>
+        <text class="lab" x="772" y="140">follow-ups due</text>
+        <path class="r" d="M876 250H764" marker-end="url(#a)"/>
+        <text class="lab" x="772" y="240">writes sent dates,</text>
+        <text class="lab" x="772" y="270">Replied</text>
+
+        <!-- Zoho -->
+        <rect class="box" x="880" y="360" width="290" height="80" rx="3"/>
+        <text class="h" x="896" y="390">Zoho Mail</text>
+        <text class="s" x="896" y="412">Founder's company mailbox</text>
+        <path class="r" d="M985 300V356" marker-end="url(#a)"/>
+        <text class="lab" x="994" y="334">sends</text>
+        <path class="rd" d="M1080 356V304" marker-end="url(#ad)"/>
+        <text class="s" x="1090" y="334">reads inbox</text>
+
+        <!-- Investors -->
+        <rect class="box" x="880" y="500" width="290" height="70" rx="3"/>
+        <text class="h" x="896" y="530">Investors</text>
+        <text class="s" x="896" y="552">Email 1, then two follow-ups in the same thread</text>
+        <path class="r" d="M985 440V496" marker-end="url(#a)"/>
+        <text class="lab" x="994" y="474">Email 1, 2, 3</text>
+        <path class="rd" d="M1080 496V444" marker-end="url(#ad)"/>
+        <text class="s" x="1090" y="474">replies</text>
+      </svg>
+      </div>
+      <figcaption>Blue arrows are automatic. The coral arrow is the only manual step: nothing is emailed until the founder sets a row to Ready. Dashed arrows are reads and records.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap grid">
+    <article class="panel">
+      <h3>Clay: finds and prepares</h3>
+      <span class="when">Mondays 08:00 recipients' time, on Clay's servers</span>
+      <ol>
+        <li>Runs the saved investor search for your ICP. Clay plans may cap it at 50 people a search.</li>
+        <li>Skips anyone already in Audiences before spending credits.</li>
+        <li>Researches fit, finds a recent signal, writes an opener, then a second agent checks it against the evidence and rewrites it to sound natural.</li>
+        <li>Finds an email and saves the person to Audiences.</li>
+        <li>Adds Strong and Possible fits with an email to the Sheet, unless they are already there.</li>
+      </ol>
+    </article>
+    <article class="panel">
+      <h3>Google Sheet: the hand-off</h3>
+      <span class="when">Always on, the single source of truth</span>
+      <ol>
+        <li>Clay's last step writes here. Make's first step reads here.</li>
+        <li>Subject and email text fill in automatically from the Templates tab and the row's opener.</li>
+        <li>Templates B2–B5 hold the subject and emails. B9 lists who has been emailed, for the reply check.</li>
+        <li>Edit an opener or a template and every unsent email updates.</li>
+      </ol>
+    </article>
+    <article class="panel">
+      <h3>Make: sends and tracks</h3>
+      <span class="when">Weekdays 09:00 recipients' time</span>
+      <ol>
+        <li>Reads the last 100 inbox emails and marks any investor who replied.</li>
+        <li>Sends follow-ups that are due, then Email 1 to the next Ready rows.</li>
+        <li>Sends from the Zoho mailbox as plain text and logs the date and message ID.</li>
+        <li>One scenario, about 15 to 50 operations a day, inside the 1,000 a month free plan.</li>
+      </ol>
+    </article>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>One investor's journey</h2>
+    <p class="lede">The Status column moves left to right. Make stops writing to a row once it is Replied or Do not send.</p>
+    <div class="life">
+      <div class="st"><b>Needs review</b><span>Clay adds the row on a Monday</span></div>
+      <div class="st gate"><b>Ready</b><span>Founder approves it</span></div>
+      <div class="st"><b>Email 1 sent</b><span>Next weekday, 09:00</span></div>
+      <div class="st"><b>Email 2 sent</b><span>4 days later, if no reply</span></div>
+      <div class="st"><b>Email 3 sent</b><span>5 days after that, if no reply</span></div>
+      <div class="st"><b>Replied</b><span>Any time a reply lands; follow-ups stop</span></div>
+    </div>
+    <div class="side"><span><b>Do not send</b> never emailed</span><span><b>No email</b> no address found</span></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Use it</h2>
+    <p class="lede">Prompts, tested code, config, setup guide and fallbacks for every paid tool are in the repo. Change the audience, offer and voice in one config file.</p>
+    <p class="lede"><a href="https://github.com/akshayofficial877/GTM-OS/tree/main/investor-outreach">github.com/akshayofficial877/GTM-OS</a></p>
+  </div>
+</section>
+</body>
+</html>
