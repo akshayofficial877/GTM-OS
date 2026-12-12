@@ -1,0 +1,36 @@
+{
+  "_note": "Example for a Salesforce opportunities report export. Check every column name against your own report and edit.",
+  "columns": {
+    "deal_id": "Opportunity ID",
+    "account": "Account Name",
+    "amount": "Amount",
+    "stage": "Stage",
+    "forecast_category": "Forecast Category",
+    "close_date": "Close Date",
+    "created_date": "Created Date",
+    "last_activity_date": "Last Activity",
+    "next_step": "Next Step",
+    "owner": "Opportunity Owner"
+  },
+  "values": {
+    "stage": {
+      "Prospecting": "discovery",
+      "Qualification": "discovery",
+      "Needs Analysis": "demo",
+      "Value Proposition": "evaluation",
+      "Proposal/Price Quote": "proposal",
+      "Negotiation/Review": "negotiation"
+    },
+    "forecast_category": {
+      "Commit": "commit",
+      "Best Case": "best_case",
+      "Pipeline": "pipeline"
+    }
+  },
+  "skip": {
+    "stage": [
+      "Closed Won",
+      "Closed Lost"
+    ]
+  }
+}

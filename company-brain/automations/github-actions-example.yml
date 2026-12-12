@@ -1,0 +1,18 @@
+# Example only. Copy to .github/workflows/brain-review.yml in the PRIVATE repo that holds your brain folder.
+name: brain-review
+on:
+  schedule:
+    - cron: "0 4 * * 1"      # Mondays 04:00 UTC
+  pull_request: {}           # also check every change to the brain
+  workflow_dispatch: {}
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Weekly review (posts on schedule only)
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          NOTIFY_SEND: ${{ github.event_name == 'schedule' && '1' || '0' }}
+          CONFIG: company-brain/automations/config.env
+        run: bash company-brain/automations/weekly-review.sh

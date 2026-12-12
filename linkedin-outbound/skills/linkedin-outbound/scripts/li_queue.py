@@ -7,6 +7,9 @@ scrapes, or sends anything: every send is done by a person from their own accoun
          [--cooldown-days 90] [--tracker tracker.csv] [--out queue.csv]
   lint   drafts.csv [--note-max 200] [--message-max 600]      exits 2 if any draft fails
   stats  tracker.csv
+  stale  tracker.csv [--today D] [--days 21]                  invites to withdraw (no answer after N days)
+  log    tracker.csv PERSON_ID ACTION [--accepted y] [--replied y] [--outcome X] [--date D]
+  handoff queue.csv drafts.csv [--out handoff.md]             the morning checklist for the sender
 
 prospects.csv columns: person_id, name, title, company, company_domain, profile_url, tier (1-3),
   signal, signal_source, signal_date, connection (none, pending, connected), excluded (y/n),
@@ -106,7 +109,7 @@ def cmd_queue(a):
     w.writerows(picked)
     if a.out:
         out.close()
-    print(f"\n{len(picked)} people to reach today (room {room}: daily cap {a.daily}, "
+    print(f"{len(picked)} people to reach today (room {room}: daily cap {a.daily}, "
           f"weekly cap {a.weekly}, {sent_this_week} invites already this week). "
           "A person sends each one from their own account.", file=sys.stderr)
     for why, n in sorted(skipped.items(), key=lambda x: -x[1]):
@@ -155,9 +158,11 @@ def cmd_lint(a):
 def cmd_stats(a):
     rows = read(a.csv)
     inv = [r for r in rows if (r.get("action") or "").strip() == "invite"]
-    acc = [r for r in inv if (r.get("accepted") or "").strip().lower() == "y"]
+    later = {r.get("person_id") for r in rows if (r.get("action") or "").strip() == "accepted"}
+    acc = [r for r in inv if (r.get("accepted") or "").strip().lower() == "y" or r.get("person_id") in later]
     msgs = [r for r in rows if (r.get("action") or "").strip() in ("message", "follow_up")]
-    rep = {r.get("person_id") for r in rows if (r.get("replied") or "").strip().lower() == "y"}
+    rep = {r.get("person_id") for r in rows if (r.get("replied") or "").strip().lower() == "y"
+           or (r.get("action") or "").strip() == "replied"}
     reached = {r.get("person_id") for r in msgs} | {r.get("person_id") for r in acc}
     pos = {r.get("person_id") for r in rows if (r.get("outcome") or "").strip().lower() in ("meeting", "interested")}
     pct = lambda n, d: f"{(100 * n / d):.0f}%" if d else "n/a"
@@ -166,6 +171,81 @@ def cmd_stats(a):
     print(f"interested or meeting: {len(pos)} ({pct(len(pos), len(reached))} of people reached)")
     if inv and len(acc) / len(inv) < 0.25:
         print("acceptance under 25%: tighten targeting or the note before sending more")
+
+
+def cmd_stale(a):
+    today = date(a.today) or dt.date.today()
+    rows = read(a.csv)
+    answered = {r.get("person_id") for r in rows if (r.get("accepted") or "").strip()
+                or (r.get("action") or "").strip() in ("accepted", "withdrawn", "replied")}
+    stale = []
+    for r in rows:
+        d = date(r.get("date"))
+        if (r.get("action") or "").strip() == "invite" and d and r.get("person_id") not in answered \
+                and (today - d).days >= a.days:
+            stale.append((r.get("person_id"), d))
+    if not stale:
+        print(f"no invites pending for {a.days}+ days")
+        return 0
+    print(f"{len(stale)} invite(s) pending for {a.days}+ days; withdraw them by hand in LinkedIn "
+          "(your sent invitations page), then log action 'withdrawn':")
+    for pid, d in sorted(stale, key=lambda x: x[1]):
+        print(f"  {pid} (sent {d.isoformat()}, {(today - d).days} days)")
+    return 0
+
+
+def cmd_log(a):
+    fields = ["date", "person_id", "action", "accepted", "replied", "outcome"]
+    allowed = {"invite", "message", "follow_up", "withdrawn", "accepted", "replied"}
+    if a.action not in allowed:
+        raise SystemExit(f"action must be one of: {', '.join(sorted(allowed))}")
+    import os
+    new = not os.path.exists(a.csv) or os.path.getsize(a.csv) == 0
+    with open(a.csv, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        if new:
+            w.writeheader()
+        w.writerow({"date": a.date or dt.date.today().isoformat(), "person_id": a.person_id, "action": a.action,
+                    "accepted": a.accepted or "", "replied": a.replied or "", "outcome": a.outcome or ""})
+    print(f"logged {a.action} for {a.person_id}")
+    return 0
+
+
+def cmd_handoff(a):
+    queue = read(a.queue)
+    drafts = {}
+    for d in read(a.drafts) if a.drafts else []:
+        drafts.setdefault(d.get("person_id"), []).append(d)
+    lines = [f"# LinkedIn hand-off: {len(queue)} people", "",
+             "Review, edit and send each one yourself from your own account, then log it "
+             "(`li_queue.py log tracker.csv <id> invite`). Skip anyone who doesn't feel right.", ""]
+    not_ready = 0
+    for q in queue:
+        pid = q.get("person_id")
+        lines.append(f"## {q.get('rank')}. {q.get('name')}, {q.get('title')} at {q.get('company')} ({pid})")
+        lines.append(f"- Action: {q.get('action')}")
+        if q.get("why_now"):
+            lines.append(f"- Why now: {q.get('why_now')} (source: {q.get('source') or 'none'})")
+        if q.get("profile_url"):
+            lines.append(f"- Profile: {q.get('profile_url')}")
+        ds = drafts.get(pid, [])
+        if not ds:
+            not_ready += 1
+            lines.append("- Draft: none yet")
+        for d in ds:
+            problems = lint_one(d, a.note_max, a.message_max)
+            mark = "passes the checks" if not problems else "NEEDS CHANGES: " + "; ".join(problems)
+            lines.append(f"- {d.get('kind', 'message').capitalize()} ({mark}):")
+            lines.append(f"  > {(d.get('text') or '').strip()}")
+        lines.append("")
+    text = "\n".join(lines)
+    if a.out:
+        with open(a.out, "w", encoding="utf-8") as f:
+            f.write(text)
+        print(f"wrote {a.out}: {len(queue)} people, {not_ready} without a draft")
+    else:
+        print(text)
+    return 0
 
 
 def main():
@@ -178,6 +258,14 @@ def main():
     l = sub.add_parser("lint"); l.add_argument("csv"); l.add_argument("--note-max", type=int, default=200)
     l.add_argument("--message-max", type=int, default=600); l.set_defaults(fn=cmd_lint)
     s = sub.add_parser("stats"); s.add_argument("csv"); s.set_defaults(fn=cmd_stats)
+    st = sub.add_parser("stale"); st.add_argument("csv"); st.add_argument("--today")
+    st.add_argument("--days", type=int, default=21); st.set_defaults(fn=cmd_stale)
+    lg = sub.add_parser("log"); lg.add_argument("csv"); lg.add_argument("person_id"); lg.add_argument("action")
+    lg.add_argument("--accepted"); lg.add_argument("--replied"); lg.add_argument("--outcome"); lg.add_argument("--date")
+    lg.set_defaults(fn=cmd_log)
+    h = sub.add_parser("handoff"); h.add_argument("queue"); h.add_argument("drafts", nargs="?")
+    h.add_argument("--note-max", type=int, default=200); h.add_argument("--message-max", type=int, default=600)
+    h.add_argument("--out"); h.set_defaults(fn=cmd_handoff)
     a = p.parse_args()
     sys.exit(a.fn(a) or 0)
 

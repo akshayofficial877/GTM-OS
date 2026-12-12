@@ -1,0 +1,35 @@
+{
+  "_note": "Example for a HubSpot deals export. Check every column name against your own export and edit.",
+  "columns": {
+    "deal_id": "Record ID",
+    "account": "Associated Company",
+    "amount": "Amount",
+    "stage": "Deal Stage",
+    "forecast_category": "Forecast category",
+    "close_date": "Close Date",
+    "created_date": "Create Date",
+    "last_activity_date": "Last Activity Date",
+    "next_step": "Next step",
+    "owner": "Deal owner"
+  },
+  "values": {
+    "stage": {
+      "Appointment Scheduled": "discovery",
+      "Qualified To Buy": "demo",
+      "Presentation Scheduled": "evaluation",
+      "Decision Maker Bought-In": "proposal",
+      "Contract Sent": "negotiation"
+    },
+    "forecast_category": {
+      "Commit": "commit",
+      "Best case": "best_case",
+      "Pipeline": "pipeline"
+    }
+  },
+  "skip": {
+    "stage": [
+      "Closed Won",
+      "Closed Lost"
+    ]
+  }
+}

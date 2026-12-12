@@ -1,0 +1,22 @@
+# Example only. Copy to .github/workflows/linkedin-daily.yml in your OWN PRIVATE repo, where your
+# prospects and tracker live. Never put prospect data in a public repo.
+name: linkedin-daily
+on:
+  schedule:
+    - cron: "30 3 * * 1-5"   # 03:30 UTC on weekdays; change to suit your time zone
+  workflow_dispatch: {}
+jobs:
+  handoff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Daily list, lint and hand-off
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          NOTIFY_SEND: "1"
+          CONFIG: linkedin-outbound/automations/config.env
+        run: bash linkedin-outbound/automations/daily.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linkedin-handoff
+          path: runs/

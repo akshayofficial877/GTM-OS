@@ -33,6 +33,9 @@ Most GTM builds stop at the booked meeting. Revenue is won or lost after it: in 
 3. Put drafts and reports in `outputs/` for review.
 4. Record what changed (pricing decisions, new objections, lost reasons) in the brain and `decisions/`, and feed won and lost patterns back into the ICP, offer and channel choices each month.
 
+## Automations
+The module's `automations/` folder (next to `skills/` in GTM-OS) runs the checks on a schedule from a CRM export: `monday.sh` (the pipeline brief plus the discount check), `daily-guardrails.sh` (posts only when a deal breaks a rule), `map_columns.py` with example HubSpot and Salesforce mappings, and prompts that draft call briefs and post-call follow-ups. All read-only; posts go to the team's own Slack. Offer to set them up after the first manual run works.
+
 ## Approval gates (never skip)
 These steps reach real people or change production systems. Prepare them fully, then stop and get explicit human approval with a short summary of what will happen, to whom, how many, and how to undo it:
 - sending any follow-up, email, LinkedIn or other message

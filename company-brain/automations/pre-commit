@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Git pre-commit hook for a brain folder kept in git: blocks commits with secrets, missing owners or broken files.
+# Install from inside the brain repo:  cp <gtm-os>/company-brain/automations/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+# Set BRAIN_PY to the path of brain.py if it isn't at the default below.
+BRAIN_PY="${BRAIN_PY:-$HOME/.claude/skills/company-brain/scripts/brain.py}"
+ROOT="$(git rev-parse --show-toplevel)"
+python3 "$BRAIN_PY" index "$ROOT" >/dev/null && git add "$ROOT/INDEX.md"
+python3 "$BRAIN_PY" check "$ROOT" || { echo "brain check failed: fix the errors above, then commit again"; exit 1; }

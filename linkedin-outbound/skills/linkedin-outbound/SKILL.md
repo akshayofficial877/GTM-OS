@@ -25,7 +25,7 @@ Ask, in one short message, only what you can't find yourself:
 4. **Build today's list.** `python3 scripts/li_queue.py queue prospects.csv --tracker tracker.csv --out outputs/queue.csv`. It ranks by tier and signal freshness, caps the day and the week, limits people per account, and skips anyone pending, excluded or recently contacted.
 5. **Draft.** For each person, a connection note and two follow-ups using `references/messages.md`. Use buyers' own words from the brain; use only approved claims and sourced proof.
 6. **Lint.** `python3 scripts/li_queue.py lint outputs/drafts.csv`. Fix every failure (length, pitch in a note, a link in a note, stock phrases, invented familiarity, no source).
-7. **Hand over for sending.** Give the sender the queue and the drafts in a sheet or doc. They review, edit and send each one by hand, then log it in `tracker.csv`.
+7. **Hand over for sending.** `python3 scripts/li_queue.py handoff outputs/queue.csv outputs/drafts.csv --out outputs/handoff.md` gives the sender one checklist. They review, edit and send each one by hand, then log it with `li_queue.py log tracker.csv <id> invite`.
 8. **Learn weekly.** `python3 scripts/li_queue.py stats tracker.csv`. Below 25% acceptance, fix targeting or the note before sending more. Move positive replies to the CRM only after the person approves the write. Turn corrections into rules in the brain.
 
 ## Rules that keep the account safe
@@ -35,6 +35,9 @@ Ask, in one short message, only what you can't find yourself:
 - **No surveillance lines.** Never "I saw you viewed my profile" or "I saw you liked…". Reference only what they chose to publish or what is public about the company.
 - **Respect a no.** "Not interested" or no reply after the second follow-up ends the sequence, and the person goes on the exclusion list with a date.
 - Data about people comes from sources allowed to provide it (your CRM, Sales Navigator, a licensed data provider). Keep only what the play needs, and follow the data-protection law where they live.
+
+## Automations
+The module's `automations/` folder (next to `skills/` in GTM-OS) runs everything up to the send: `daily.sh` (capped list, drafts from an optional headless agent, lint, the sender's hand-off, invites to withdraw, a Slack summary), `weekly.sh` (stats) and `reply-prompt.md` (sorts replies and proposes CRM writes for approval). The send itself stays manual. `li_queue.py log` records each send and `li_queue.py stale` lists invites to withdraw.
 
 ## Approval gates (never skip)
 Prepare fully, then stop and get explicit approval with a short summary of what will happen, to whom, how many, and how to undo it:
@@ -46,7 +49,7 @@ Prepare fully, then stop and get explicit approval with a short summary of what 
 Research, lists, drafts, lint reports and stats are always fine.
 
 ## Files in this skill
-- `scripts/li_queue.py`: `queue`, `lint` and `stats` (Python 3, standard library, no network access).
+- `scripts/li_queue.py`: `queue`, `lint`, `handoff`, `log`, `stale` and `stats` (Python 3, standard library, no network access).
 - `references/playbook.md`: profile check, account and persona selection, signal plays, cadence, engaging before reaching out, measurement.
 - `references/messages.md`: connection notes, follow-ups, replies to common answers, with good and bad examples.
 - `templates/prospects.csv`, `templates/tracker.csv`, `templates/drafts.csv`: the column layouts the script reads.

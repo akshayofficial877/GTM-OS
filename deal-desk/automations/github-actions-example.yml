@@ -1,0 +1,24 @@
+# Example only. Copy to .github/workflows/deal-desk.yml in your OWN PRIVATE repo, where the CRM export lands.
+# Never put deal data in a public repo.
+name: deal-desk
+on:
+  schedule:
+    - cron: "0 3 * * 1"      # Mondays 03:00 UTC: the pipeline brief
+    - cron: "0 4 * * 2-5"    # Tuesday to Friday: guardrail check, posts only on a problem
+  workflow_dispatch: {}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Brief or guardrail check
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          NOTIFY_SEND: "1"
+          CONFIG: deal-desk/automations/config.env
+        run: |
+          if [ "$(date +%u)" = "1" ]; then bash deal-desk/automations/monday.sh; else bash deal-desk/automations/daily-guardrails.sh; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deal-desk-run
+          path: runs/

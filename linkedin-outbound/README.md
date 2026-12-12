@@ -39,6 +39,10 @@ python3 $L stats tracker.csv          # weekly
 
 Or install the skill and ask your agent: *"Set up a LinkedIn outbound play for our tier 1 accounts."* See [skills/README.md](skills/README.md). Works best with the [company-brain](../company-brain/) module, which supplies your ICP, buyers' own words, approved claims and exclusions.
 
+## Automations
+
+A daily run that builds the list, drafts and lints notes, and hands the sender one checklist, plus weekly stats and a reply sorter. Only the send stays manual. Runs from cron, GitHub Actions, n8n, Make, Zapier or a scheduled agent task, and posts only to your own Slack. See [automations/README.md](automations/README.md).
+
 ## Disclaimer
 
 Provided as is under GPL-3.0, with no warranty. All example people and companies are made up. LinkedIn's User Agreement prohibits bots, scraping and tools that automate activity on the site; this module is built for manual sending and does none of those things, but you are responsible for how you use LinkedIn and for its current limits, which vary by account. You are also responsible for data-protection law where your prospects live (for example GDPR in the EU and UK). AI output can be wrong, so keep the human review steps. Not legal advice. Not affiliated with or endorsed by LinkedIn or any other vendor.

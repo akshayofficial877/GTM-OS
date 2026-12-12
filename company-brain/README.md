@@ -50,6 +50,10 @@ Or install the skill and ask your agent: *"Set up a company brain for us."* See 
 | `context/readers.csv` | Which agents and tools read the brain |
 | `memory/`, `decisions/`, `outputs/` | Current state and history, decisions with reasons, drafts for review |
 
+## Automations
+
+Weekly review with a Slack summary, a git hook that blocks secrets, and an agent prompt that turns new calls, deals and corrections into sourced updates. Runs from cron, GitHub Actions, n8n, Make, Zapier or a scheduled agent task, and posts only to your own Slack. See [automations/README.md](automations/README.md).
+
 ## Disclaimer
 
 Provided as is under GPL-3.0, with no warranty. All example companies and data are made up. Keep passwords, API keys and personal-data exports out of the brain folder; it is meant to be read by AI agents. AI output can be wrong, so keep the human review steps. Not legal advice. Not affiliated with or endorsed by any tool vendor.

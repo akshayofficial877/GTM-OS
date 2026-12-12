@@ -39,6 +39,10 @@ Everything is read-only: the script never writes to your CRM. Or install the ski
 
 Works best with the [company-brain](../company-brain/) module, which gives the deal desk your ICP, proof and approved claims.
 
+## Automations
+
+A Monday brief and daily guardrail checks from a scheduled CRM export (with HubSpot and Salesforce column mappings), plus agent prompts for call prep and post-call follow-ups. Runs from cron, GitHub Actions, n8n, Make, Zapier or a scheduled agent task, and posts only to your own Slack. See [automations/README.md](automations/README.md).
+
 ## Disclaimer
 
 Provided as is under GPL-3.0, with no warranty. All example companies and deals are made up. Risk scores are a prompt for a conversation, not a prediction. Prices and discounts offered to customers are the owner's decision; nothing here sends a message or changes a CRM. AI output can be wrong, so keep the human review steps. Not legal or financial advice. Not affiliated with or endorsed by any tool vendor.

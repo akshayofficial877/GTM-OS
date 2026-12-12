@@ -82,6 +82,9 @@ Before a new agent or tool runs, register it in `context/readers.csv` (team, age
 
 `scripts/brain.py check` flags stale files, missing owners or review dates, unfilled placeholders, oversized files, an old `latest.md`, and text that looks like a secret. It exits non-zero on errors, so it can run in CI on the brain repo.
 
+## Automations
+The module's `automations/` folder (next to `skills/` in GTM-OS) keeps the brain current on a schedule: `weekly-review.sh` (index, check, unsourced and stale rows, a Slack summary), a git `pre-commit` hook that blocks secrets and broken files, and `ingest-prompt.md`, which turns new transcripts, deal notes and corrections in `inbox/` into sourced updates for a person to review. Offer to set these up once the brain has its first real content.
+
 ## Approval gate
 
 Editing drafts in the brain is fine. Changing `approved-claims.md`, `exclusions.md` or anything an automation reads in production needs the owner's approval.

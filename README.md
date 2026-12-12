@@ -16,6 +16,7 @@ Reusable GTM Engineering systems: the operating models, AI agent prompts, code a
 - **A human approves** before anything reaches a real person.
 - **One shared table** sits between systems, so you can always see the state and change it.
 - **A manual fallback for every paid tool.**
+- **Automations up to the human step** in each module's `automations/` folder: scheduled runs, Slack summaries and agent prompts, with every send and CRM write left for a person to approve.
 - **No real contact data, IDs or credentials** in this repo.
 - **Skills for Claude Code** in each module's `skills/` folder, if you'd like an AI agent to do the setup.
 
