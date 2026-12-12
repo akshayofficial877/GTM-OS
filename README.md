@@ -7,6 +7,9 @@ Reusable GTM Engineering systems: the operating models, AI agent prompts, code a
 | Module | What it does | Default stack | Start here |
 |---|---|---|---|
 | [investor-outreach](investor-outreach/) | Finds and researches investors, writes a personal opener and has AI fact-check it. You approve each one, it sends a 3-email sequence and stops when they reply, then it adds only the interested investors to your CRM. | Clay · Google Sheets · Make · Zoho Mail · Claude Code · optional CRM | [README](investor-outreach/README.md) |
+| [company-brain](company-brain/) | One shared folder every person and AI agent reads before GTM work: ICP, personas, buyers' own words, approved claims and sourced proof. Corrections become rules every agent follows, and a weekly review shows what is still a guess. | Any agent that reads files · Python 3 | [README](company-brain/README.md) |
+| [deal-desk](deal-desk/) | Call prep, objection maps, demo follow-ups, pricing and discount guardrails, plus a deal risk read, forecast check and Monday pipeline brief from a CRM export. | CSV export from any CRM · Python 3 · Claude Code | [README](deal-desk/README.md) |
+| [linkedin-outbound](linkedin-outbound/) | Account-first LinkedIn prospecting a person sends by hand: a capped daily list ranked by sourced signals, connection notes with no pitch, a draft linter and weekly stats. No automation on LinkedIn. | Sales Navigator or CRM export · Python 3 · Claude Code | [README](linkedin-outbound/README.md) |
 
 ## How every module is built
 
@@ -18,7 +21,7 @@ Reusable GTM Engineering systems: the operating models, AI agent prompts, code a
 
 ## Disclaimer
 
-These are reference implementations, provided as is under GPL-3.0 with no warranty. They are not legal advice, and you are responsible for complying with email and data-protection law where you operate. AI output can be wrong, so keep the human review steps. Not affiliated with or endorsed by any tool vendor named here. Each module's README has its full disclaimers and testing status.
+These are reference implementations, provided as is under GPL-3.0 with no warranty. They are not legal advice, and you are responsible for complying with email, data-protection and platform rules (such as LinkedIn's User Agreement) where you operate. AI output can be wrong, so keep the human review steps. Not affiliated with or endorsed by any tool vendor named here. Each module's README has its full disclaimers and testing status.
 
 ## Licence
 

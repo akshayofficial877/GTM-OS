@@ -1,0 +1,7 @@
+deal_id,account,amount,stage,forecast_category,close_date,created_date,last_activity_date,next_step,next_step_date,champion,economic_buyer_met,stakeholders_engaged,close_date_pushes,discount_pct,discount_approver,competitor,owner
+O101,Ulmoro Foods,42000,negotiation,commit,2026-12-20,2026-08-01,2026-12-09,Legal redlines call,2026-12-15,y,y,4,0,10,,,rep_a
+O102,Bralida Foods,28000,proposal,commit,2026-12-05,2026-07-10,2026-11-02,,,n,n,1,2,25,,Spendwise (fictional),rep_b
+O103,Corvura Co,18000,demo,commit,2026-12-30,2026-10-20,2026-12-08,Second demo for finance,2026-12-16,y,n,2,0,0,,,rep_a
+O104,Raskex Manufacturing,55000,evaluation,best_case,2027-01-31,2026-09-15,2026-12-01,Security review,2026-12-10,y,n,3,1,15,,,rep_b
+O105,Feldane Tools,12000,discovery,pipeline,2027-02-28,2026-11-25,2026-12-10,Discovery call two,2026-12-17,n,n,1,0,0,,,rep_c
+O106,Harrowgate Plastics,36000,verbal,best_case,2026-12-18,2026-06-30,2026-12-11,Order form sent,2026-12-14,y,y,5,0,18,head_of_sales,,rep_a

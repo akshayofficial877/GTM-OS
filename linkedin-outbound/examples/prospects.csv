@@ -1,0 +1,13 @@
+person_id,name,title,company,company_domain,profile_url,tier,signal,signal_source,signal_date,connection,excluded,last_contacted,owner
+L001,Priya Raman,Finance Controller,Ulmoro Foods,ulmoro.example,fictional,1,Posted about a five-day close,Her LinkedIn post 2026-12-08,2026-12-08,none,n,,rep_a
+L002,Tomas Vell,VP Finance,Ulmoro Foods,ulmoro.example,fictional,1,Hiring two AP specialists,Company careers page 2026-12-01,2026-12-01,none,n,,rep_a
+L003,Dana Okafor,Head of FP&A,Ulmoro Foods,ulmoro.example,fictional,1,New in role,Profile shows start 2026-11-15,2026-11-15,none,n,,rep_a
+L004,Marek Lund,Controller,Corvura Co,corvura.example,fictional,1,New in role,Company press release 2026-11-20,2026-11-20,none,n,,rep_b
+L005,Ines Calder,CFO,Bralida Foods,bralida.example,fictional,2,Series B announced,Company blog 2026-10-02,2026-10-02,none,n,,rep_b
+L006,Owen Hart,Finance Manager,Raskex Manufacturing,raskex.example,fictional,2,,,,connected,n,,rep_a
+L007,Sofia Brandt,Controller,Feldane Tools,feldane.example,fictional,3,Spoke at a finance ops meetup,Event agenda 2026-11-28,2026-11-28,none,n,,rep_b
+L008,Ravi Menon,AP Lead,Harrowgate Plastics,harrowgate.example,fictional,2,Asked about month-end tools in a group,,2026-12-05,none,n,,rep_a
+L009,Clara Ng,Controller,Spendwise (fictional competitor),spendwise.example,fictional,1,New in role,Press release 2026-12-02,2026-12-02,none,y,,rep_a
+L010,Jon Petrov,VP Finance,Corvura Co,corvura.example,fictional,1,Hiring a revenue accountant,Careers page 2026-12-03,2026-12-03,pending,n,,rep_b
+L011,Ana Duarte,Finance Director,Lumora Retail,lumora.example,fictional,2,New in role,Profile shows start 2026-09-01,2026-09-01,none,n,2026-11-01,rep_a
+L012,Felix Hahn,Controller,Kestrel Logistics,kestrel.example,fictional,3,,,,none,n,,rep_b

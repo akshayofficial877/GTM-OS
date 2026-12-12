@@ -1,0 +1,9 @@
+date,person_id,action,accepted,replied,outcome
+2026-12-07,L020,invite,y,y,interested
+2026-12-07,L021,invite,y,n,
+2026-12-08,L022,invite,n,,
+2026-12-08,L023,invite,y,y,not now
+2026-12-09,L024,invite,y,n,
+2026-12-09,L020,message,,y,meeting
+2026-12-10,L025,invite,,,
+2026-12-10,L021,message,,n,
